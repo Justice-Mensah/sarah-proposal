@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Question for Sarah 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --peach:   #FFB6C1;
+      --coral:   #FF8FA3;
+      --lavender:#D8B5FF;
+      --sky:     #A7C7E7;
+      --mint:    #B4E7CE;
+      --cream:   #FFF8F0;
+      --sunset:  #FFD3E1;
+      --rose:    #FF6B9D;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #FFE5EC 0%, #FFC9DE 25%, #E5D4FF 50%, #C9E4FF 75%, #E5F4FF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Floating hearts background */
+    #hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-heart {
+      position: absolute;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      opacity: 0.15;
+      animation: floatUp var(--dur, 10s) linear infinite;
+      animation-delay: var(--del, 0s);
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+      50%  { opacity: 0.25; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleAnim var(--dur, 2s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+      opacity: 0;
+      z-index: 1;
+    }
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50%      { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* Main container */
+    .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 600px;
+      padding: 3rem 2rem;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+      border-radius: 40px;
+      box-shadow: 
+        0 20px 60px rgba(255,105,180,0.2),
+        0 0 0 1px rgba(255,255,255,0.8) inset;
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Top emoji decoration */
+    .top-emoji {
+      font-size: clamp(3rem, 8vw, 5rem);
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-15px); }
+    }
+
+    /* Greeting */
+    .greeting {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      background: linear-gradient(135deg, var(--coral) 0%, var(--rose) 50%, var(--lavender) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    /* The question */
+    .question {
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: #FF6B9D;
+      margin-bottom: 2.5rem;
+      line-height: 1.5;
+    }
+
+    /* Button container */
+    .button-container {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      position: relative;
+      min-height: 70px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 1rem 3rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #FF6B9D 0%, #FF8FA3 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-yes::before {
+      content: '💖';
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.4s ease;
+    }
+    .btn-yes:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 30px rgba(255,107,157,0.4);
+    }
+    .btn-yes:active {
+      transform: scale(1.05);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #E0E0E0 0%, #F0F0F0 100%);
+      color: #999;
+      position: absolute;
+      transition: all 0.15s ease;
+    }
+    .btn-no:hover {
+      background: linear-gradient(135deg, #D0D0D0 0%, #E0E0E0 100%);
+    }
+
+    /* Response screen */
+    .response {
+      display: none;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .response.active {
+      display: block;
+    }
+
+    .response-emoji {
+      font-size: clamp(5rem, 15vw, 10rem);
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      animation: celebrate 1s ease-out;
+    }
+    @keyframes celebrate {
+      0%   { transform: scale(0) rotate(-180deg); }
+      60%  { transform: scale(1.2) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .response-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      background: linear-gradient(135deg, #FF6B9D 0%, #FFD700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .response-message {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: #FF6B9D;
+      font-weight: 600;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .screenshot-prompt {
+      background: linear-gradient(135deg, rgba(255,107,157,0.1) 0%, rgba(216,181,255,0.1) 100%);
+      border: 2px dashed var(--rose);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .screenshot-prompt-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .screenshot-prompt-text {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .screenshot-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--color);
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall var(--dur) linear forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #999;
+      font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container {
+        margin: 1rem;
+        padding: 2rem 1.5rem;
+      }
+      .button-container {
+        min-height: 60px;
+      }
+      .btn {
+        padding: 0.85rem 2rem;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div id="hearts-bg"></div>
+
+<!-- Sparkles -->
+<div class="sparkle" style="top:10%;left:15%;--dur:2.5s;--del:0s"></div>
+<div class="sparkle" style="top:25%;right:20%;--dur:3s;--del:0.5s"></div>
+<div class="sparkle" style="top:60%;left:10%;--dur:2.8s;--del:1s"></div>
+<div class="sparkle" style="top:75%;right:15%;--dur:2.3s;--del:1.5s"></div>
+<div class="sparkle" style="top:40%;left:25%;--dur:3.2s;--del:0.8s"></div>
+<div class="sparkle" style="top:55%;right:30%;--dur:2.7s;--del:1.2s"></div>
+<div class="sparkle" style="top:20%;left:40%;--dur:2.9s;--del:0.3s"></div>
+<div class="sparkle" style="top:80%;right:35%;--dur:3.1s;--del:1.8s"></div>
+
+<!-- Main container -->
+<div class="container">
+  
+  <!-- Initial question screen -->
+  <div class="question-screen" id="questionScreen">
+    <div class="top-emoji">💝</div>
+    
+    <h1 class="greeting">Hey Sarah,</h1>
+    
+    <p class="question">
+      Will you be my girlfriend? 💕
+    </p>
+    
+    <div class="button-container" id="buttonContainer">
+      <button class="btn btn-yes" id="yesBtn">Yes! 💖</button>
+      <button class="btn btn-no" id="noBtn">No</button>
+    </div>
+    
+    <p class="footer-note">
+      (Choose wisely... 😊)
+    </p>
+  </div>
+
+  <!-- Response screen (hidden initially) -->
+  <div class="response" id="responseScreen">
+    <div class="response-emoji">🎉</div>
+    
+    <h2 class="response-title">YES! 💕</h2>
+    
+    <p class="response-message">
+      You just made me the happiest person alive, Sarah! 😊<br/>
+      I can't wait for all the amazing moments ahead with you.
+    </p>
+    
+    <div class="screenshot-prompt">
+      <div class="screenshot-icon">📸</div>
+      <div class="screenshot-prompt-title">Please Screenshot This! 💖</div>
+      <div class="screenshot-prompt-text">
+        Take a screenshot of this page and send it to me.<br/>
+        I want to keep this moment forever! 
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- JavaScript -->
+<script>
+  // ═══════════════════════════════════════════
+  //    F L O A T I N G   H E A R T S
+  // ═══════════════════════════════════════════
+  const heartsBg = document.getElementById('hearts-bg');
+  const heartEmojis = ['💕','💖','💗','💓','💝','💞','💘','❤️','🌸','🌺','✨'];
+  
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'float-heart';
+    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    heart.style.cssText = `
+      left: ${Math.random() * 100}%;
+      bottom: -50px;
+      --dur: ${8 + Math.random() * 8}s;
+      --del: ${Math.random() * 5}s;
+      font-size: ${1.5 + Math.random() * 1.5}rem;
+    `;
+    heartsBg.appendChild(heart);
+  }
+
+  // ═══════════════════════════════════════════
+  //    B U T T O N   L O G I C
+  // ═══════════════════════════════════════════
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const questionScreen = document.getElementById('questionScreen');
+  const responseScreen = document.getElementById('responseScreen');
+  const buttonContainer = document.getElementById('buttonContainer');
+
+  let noBtnClickCount = 0;
+
+  // YES button - show success screen
+  yesBtn.addEventListener('click', () => {
+    questionScreen.style.display = 'none';
+    responseScreen.classList.add('active');
+    
+    // Trigger confetti
+    createConfetti();
+    
+    // Add more floating hearts
+    for (let i = 0; i < 20; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('div');
+        heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        heart.style.cssText = `
+          position: fixed;
+          left: ${Math.random() * 100}%;
+          bottom: -50px;
+          font-size: ${2 + Math.random() * 2}rem;
+          pointer-events: none;
+          z-index: 9999;
+          animation: floatUp ${3 + Math.random() * 2}s ease-out forwards;
+        `;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, i * 100);
+    }
+  });
+
+  // NO button - run away!
+  noBtn.addEventListener('mouseover', () => {
+    const container = buttonContainer.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    
+    // Calculate safe random position within container
+    const maxX = container.width - btnRect.width - 40;
+    const maxY = container.height - btnRect.height - 20;
+    
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY - 20;
+    
+    noBtn.style.left = `${randomX}px`;
+    noBtn.style.top = `${randomY}px`;
+    
+    noBtnClickCount++;
+    
+    // After 3 attempts, make Yes button bigger and more attractive
+    if (noBtnClickCount >= 3) {
+      yesBtn.style.transform = 'scale(1.2)';
+      yesBtn.style.animation = 'bounce 0.5s ease-in-out infinite';
+    }
+  });
+
+  // Just in case someone clicks No (unlikely!)
+  noBtn.addEventListener('click', () => {
+    alert("Are you sure? 🥺 Maybe try the other button? 💕");
+  });
+
+  // ═══════════════════════════════════════════
+  //    C O N F E T T I
+  // ═══════════════════════════════════════════
+  function createConfetti() {
+    const colors = ['#FFB6C1','#FF8FA3','#D8B5FF','#A7C7E7','#B4E7CE','#FFD700','#FF69B4'];
+    
+    for (let i = 0; i < 150; i++) {
+      setTimeout(() => {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.cssText = `
+          left: ${Math.random() * 100}%;
+          top: -20px;
+          --color: ${colors[Math.floor(Math.random() * colors.length)]};
+          --dur: ${2 + Math.random() * 3}s;
+          width: ${5 + Math.random() * 8}px;
+          height: ${5 + Math.random() * 8}px;
+          border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+        `;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }, i * 20);
+    }
+  }
+
+  // ═══════════════════════════════════════════
+  //    P R E V E N T   A C C I D E N T A L   C L O S E
+  // ═══════════════════════════════════════════
+  window.addEventListener('beforeunload', (e) => {
+    if (responseScreen.classList.contains('active')) {
+      e.preventDefault();
+      e.returnValue = '';
+      return "Don't forget to screenshot! 📸";
+    }
+  });
+</script>
+
+</body>
+</html>
